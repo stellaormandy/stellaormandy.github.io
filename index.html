@@ -212,6 +212,12 @@ h2.title{font-family:var(--display);font-weight:800;letter-spacing:-.035em;font-
 .card.featured h3{font-size:1.75rem}
 .card p{margin:0}
 .tools{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:auto 0 0;padding-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.plink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;font-weight:700;font-size:.95rem;color:var(--ink);text-decoration:none;
+  background:var(--c);border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);transition:transform .12s, box-shadow .12s}
+.plink + .plink{background:var(--white)}
+.plink:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.plink:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .tools li{font-size:.8rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--plate);border:1.5px solid var(--ink)}
 
 /* ---------- experience ---------- */
@@ -410,7 +416,8 @@ footer .gcode{display:block;margin-top:6px;font-family:ui-monospace,Menlo,Consol
 /* =========================================================
    EDIT YOUR CONTENT HERE
    To add a project: copy one { ... } block and change it.
-   category must be "robotics", "manufacturing" or "design".
+   category must be "robotics", "manufacturing", "design" or "web".
+   links (optional): buttons under the card, e.g. a live demo and the code.
    featured: true makes the card twice as wide.
    images: list every photo for that project, in order. The first one
    shows by default; the arrows scroll through the rest.
@@ -421,9 +428,27 @@ const CATEGORIES = {
   robotics:      { label: "Robotics & electronics",   color: "var(--cyan)" },
   manufacturing: { label: "Manufacturing & materials", color: "var(--magenta)" },
   design:        { label: "Design & research",         color: "var(--lime)" },
+  web:           { label: "Software & web",            color: "var(--sun)" },
 };
 
 const PROJECTS = [
+  {
+    title: "Fact to the Future",
+    category: "web", featured: true,
+    when: "Runner-up, WICS Hack to the Future, Nov 2026",
+    blurb: "Our team came runner-up at WICS' Hack to the Future vibe coding night. We built a pixel-art time machine game in one evening: the faster you wiggle your mouse, click or type, the further back in time you travel, landing on a postcard with a fun fact from that year. Players collect passport stamps across 100+ facts to unlock new locations, with day and night scenes, sound and a difficulty setting for different trackpads.",
+    tools: ["Vibe coding", "JavaScript", "HTML Canvas", "Next.js", "Vercel", "GitHub", "Teamwork", "Rapid prototyping"],
+    links: [
+      { label: "Play it live", href: "https://deloreanwics.vercel.app" },
+      { label: "Code on GitHub", href: "https://github.com/stellaormandy/deloreanwics" },
+    ],
+    images: [
+      "images/fact-to-the-future.jpg",                              // title screen
+      { src: "images/fact-to-the-future-2.jpg", fit: "contain" },   // six unlockable locations
+      { src: "images/fact-to-the-future-3.jpg", fit: "contain" },   // a fact postcard
+      { src: "images/fact-to-the-future-4.jpg", fit: "contain" },   // locations and passport
+    ],
+  },
   {
     title: "Autonomous Environment-Mapping Robot",
     category: "robotics", featured: true,
@@ -648,6 +673,7 @@ grid.innerHTML = PROJECTS.map((p, i) => `
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.blurb)}</p>
       <ul class="tools">${p.tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      ${p.links ? `<div class="links">${p.links.map(l => `<a class="plink" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">&#8599;</span></a>`).join("")}</div>` : ""}
     </div>
   </article>`).join("");
 const TRI = d => `<svg viewBox="0 0 16 20" aria-hidden="true"><path fill="#fff" d="${d === "prev" ? "M14 1 2 10l12 9z" : "M2 1l12 9-12 9z"}"/></svg>`;

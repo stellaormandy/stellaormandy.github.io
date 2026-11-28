@@ -24,6 +24,7 @@ save each photo into the `images` folder using the exact names (lowercase, .jpg)
 | Solar-Powered Automated Planter | `planter.jpg` |
 | Carbon Fibre in Aerospace | `cf-aerospace.jpg` |
 | Modular Nature Desk | `nature-desk.jpg` |
+| Fact to the Future (WICS hackathon) | `fact-to-the-future.jpg` |
 
 
 resume goes in the main folder as `resume.pdf`.
