@@ -97,15 +97,14 @@ a{color:inherit}
   -webkit-background-clip:text;background-clip:text;
 }
 @media (prefers-reduced-motion:no-preference){
-  .name .line{animation:print 1.5s steps(18,end) both}
-  .name .line:nth-child(2){animation-delay:1.35s}
-  .nozzle{animation:nozzle 2.85s linear both}
-  .hero-after{animation:fadein .5s ease 2.9s both}
+  .name .line{animation:wipe .8s cubic-bezier(.65,0,.35,1) .15s both}
+  .name .line:nth-child(2){animation-delay:.6s}
+  .hero-after{animation:fadein .5s ease 1.35s both}
 }
-@keyframes print{from{clip-path:inset(100% -5% 0 -5%)}to{clip-path:inset(-10% -5% -10% -5%)}}
+@keyframes wipe{from{clip-path:inset(-10% 100% -10% -5%)}to{clip-path:inset(-10% -5% -10% -5%)}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .nozzle{
-  position:absolute;left:-2%;right:-2%;height:4px;background:var(--sun);
+  display:none;position:absolute;left:-2%;right:-2%;height:4px;background:var(--sun);
   border:1.5px solid var(--ink);border-radius:4px;bottom:0;opacity:0;pointer-events:none;
 }
 @keyframes nozzle{
@@ -753,7 +752,7 @@ function say(msg){
   clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 function reprint(){
-  document.querySelectorAll(".name .line, .nozzle, .hero-after").forEach(el => {
+  document.querySelectorAll(".name .line, .hero-after").forEach(el => {
     el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
   });
 }
