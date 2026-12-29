@@ -919,6 +919,15 @@ document.addEventListener("keydown", e => {
   document.querySelectorAll("section, .note").forEach(el => draw.observe(el));
 })();
 
+/* ---------- always open at the top of the page ----------
+   Browsers otherwise jump back to where you were, or to a #section left in the address. */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+toTop();
+addEventListener("load", toTop);
+addEventListener("pageshow", e => { if (e.persisted) toTop(); });
+
 document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 </body>
