@@ -125,6 +125,8 @@ h3.sub{font-family:var(--mono);font-weight:500;font-size:.75rem;letter-spacing:.
 .tile .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .tile .thumb .empty{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font-weight:300;font-size:1.2rem;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px}
+.collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;background:var(--ink)}
+.collage img{width:100%;height:100%;object-fit:cover}
 .tile .thumb::after{content:counter(detail,upper-alpha);position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--red);color:var(--red);font-family:var(--mono);font-size:.7rem}
 .tile .more{position:absolute;right:8px;bottom:8px;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;background:var(--paper);border:1px solid var(--ink);padding:4px 8px;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
 .tile:hover .thumb img{transform:scale(1.04)}
@@ -399,6 +401,7 @@ const CATEGORIES = {
 const PROJECTS = [
   {
     title: "PUNCHLINE",
+    collage: true, // first photo is a collage of all its screenshots
     category: "design",
     when: "Kiroween 2026 hackathon, Dec 2026",
     blurb: "An interactive 1960s computer room in the browser that shows how early computers stored data. Users type data, punch it onto Hollerith-coded cards, and move it through eight machines, including a keypunch, card reader, sorter, printer and magnetic tape drive. Built solo in 3 days using a spec-driven workflow in Kiro, with 220 unit and property tests and 26 end-to-end tests.",
@@ -637,6 +640,8 @@ const LEADERSHIP = [
    RENDERING (you shouldn't need to edit below here)
    ========================================================= */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const srcOf = x => typeof x === "string" ? x : x.src;
+const collage = p => `<span class="collage">${(p.images || []).slice(0, 6).map(x => `<img src="${esc(srcOf(x))}" alt="" loading="lazy">`).join("")}</span>`;
 const firstSrc = p => { const x = (p.images || [])[0]; return x ? (typeof x === "string" ? x : x.src) : ""; };
 
 /* ---------- project tiles ---------- */
@@ -644,7 +649,7 @@ const grid = document.getElementById("project-grid");
 grid.innerHTML = PROJECTS.map((p, i) => `
   <button class="tile" type="button" data-i="${i}" data-cat="${p.category}" style="--c:${CATEGORIES[p.category].color}" aria-haspopup="dialog">
     <span class="thumb">
-      ${firstSrc(p) ? `<img src="${esc(firstSrc(p))}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'empty',textContent:this.closest('.tile').querySelector('.t').textContent}))">`
+      ${p.collage ? collage(p) : firstSrc(p) ? `<img src="${esc(firstSrc(p))}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'empty',textContent:this.closest('.tile').querySelector('.t').textContent}))">`
                     : `<span class="empty">${esc(p.title)}</span>`}
       <span class="more" aria-hidden="true">View details</span>
     </span>
@@ -665,13 +670,14 @@ function buildCarousel(media, p){
     const im = new Image(); im.onload = () => res(item); im.onerror = () => res(null); im.src = item.src;
   }))).then(found => {
     const srcs = found.filter(Boolean);
-    const cover = srcs.length ? "" : `<div class="slide cover"><h4>${esc(p.title)}</h4></div>`;
+    const cover = p.collage && srcs.length ? `<div class="slide">${collage({ images: srcs })}</div>`
+      : srcs.length ? "" : `<div class="slide cover"><h4>${esc(p.title)}</h4></div>`;
     media.innerHTML = `<div class="slides">${cover}${srcs.map((s, k) =>
       (s.fit === "contain"
         ? `<div class="slide board"><img src="${esc(s.src)}" alt="${esc(p.title)}, image ${k + 1} of ${srcs.length}"></div>`
         : `<div class="slide"><img class="backdrop" src="${esc(s.src)}" alt="" aria-hidden="true"><img src="${esc(s.src)}" alt="${esc(p.title)}, image ${k + 1} of ${srcs.length}"></div>`)).join("")}</div>`;
-    if (srcs.length < 2) return;
-    const n = srcs.length;
+    const n = srcs.length + (p.collage && srcs.length ? 1 : 0);
+    if (n < 2) return;
     const track = media.querySelector(".slides");
     media.insertAdjacentHTML("beforeend",
       `<button class="arrow prev" type="button" aria-label="Previous photo">${TRI("prev")}</button>
