@@ -506,8 +506,24 @@ const CATEGORIES = {
 
 const PROJECTS = [
   {
-    title: "PUNCHLINE",
+    title: "Evn",
     note: "← newest!", // handwritten note beside the title
+    category: "design",
+    when: "Personal project, Dec 2026",
+    blurb: "A Google Docs add-on that helps student groups split project work fairly. Paste a grading rubric and Evn turns each criterion into a task with points that match its weight. Teammates claim tasks, break them into subtasks with due dates, and a fairness meter shows everyone's share compared to an even split. Groups are private and invite-only by email. Evn plans the work but never writes it, so students can tackle big assignments themselves. Designed and built solo, from idea to Google Workspace Marketplace submission.",
+    tools: ["Google Apps Script", "JavaScript", "HTML & CSS", "Claude Code", "Product design", "Node.js tests", "GitHub"],
+    // links: add { label: "Get Evn", href: "<your Marketplace link>" } once Google approves the listing
+    images: [
+      "images/evn-cover.jpg",                       // the app in Google Docs (cover photo)
+      { src: "images/evn.jpg", fit: "contain" },   // fairness meter in the Docs sidebar
+      { src: "images/evn-2.jpg", fit: "contain" }, // rubric to tasks
+      { src: "images/evn-3.jpg", fit: "contain" }, // subtasks and due dates
+      { src: "images/evn-4.jpg", fit: "contain" }, // email invites
+      { src: "images/evn-5.jpg", fit: "contain" }, // dark mode
+    ],
+  },
+  {
+    title: "PUNCHLINE",
     category: "design",
     when: "Kiroween 2026 hackathon, Dec 2026",
     blurb: "An interactive 1960s computer room in the browser that shows how early computers stored data. Users type data, punch it onto Hollerith-coded cards, and move it through eight machines, including a keypunch, card reader, sorter, printer and magnetic tape drive. Built solo in 3 days using a spec-driven workflow in Kiro, with 220 unit and property tests and 26 end-to-end tests.",
